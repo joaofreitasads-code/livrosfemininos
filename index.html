@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volte a se escolher – Diário de Prioridade</title>
+<meta name="claude:search" content="Página de vendas em português (landing page) de uma dupla de livros digitais de autoestima e amor-próprio com 4 presentes incluídos. Tem faixa de anúncio, seção de livros e presentes, oferta com seletor de país e preço, avaliações de leitoras e perguntas frequentes. Visual escuro com rosa e dourado, estilo página de infoproduto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<script async src="https://trackeamento-vip.vercel.app/t.js" data-pixels="1111981081892847"></script>
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  --ink:#0A1414; --ink-2:#0F1D1C; --ink-3:#081010; --ink-4:#050908;
+  --paper:#EAF3F0; --paper-soft:#B9CFC9; --paper-mute:#7E9691;
+  --line:rgba(234,243,240,.12);
+  --card:#F2F7F5;
+  /* Acento desta landing = tons da coleção "Torne-se um Luxo":
+     rosa como cor da marca (livros 1-4) e dourado para os bônus,
+     evocando o "luxo" do título. O fundo (--ink...) é mantido
+     igual ao resto do seu catálogo (Dopamina) para que pareçam da
+     mesma família. */
+  --mint:#E23F72; --mint-2:#FF8FAE; --mint-deep:#A11550;
+  --bonus:#D4A24C; --bonus-deep:#A67526;
+  --r:16px; --maxw:1180px; --ease:cubic-bezier(.22,.61,.36,1);
+  --fs-display:clamp(2.5rem,5.6vw,4.4rem);
+  --fs-h2:clamp(2rem,4.4vw,3.2rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink) !important;color:var(--paper) !important;font-family:'Hanken Grotesk',system-ui,sans-serif;
+  font-weight:400;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit !important;text-decoration:none !important}
+::selection{background:var(--mint);color:#fff}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ============================ HELPERS ============================ */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px;position:relative;z-index:2}
+.kicker{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--mint) !important;display:inline-flex;align-items:center;gap:.7em;font-weight:400}
+.kicker::before{content:"";width:24px;height:1px;background:var(--mint);opacity:.55}
+.kicker.center{justify-content:center}
+.kicker.center::after{content:"";width:24px;height:1px;background:var(--mint);opacity:.55}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.018em;color:var(--paper) !important}
+em.hl{font-style:italic;color:var(--mint) !important}
+.gold{color:var(--bonus) !important}
+.rose{color:var(--mint) !important}
+.section{padding:clamp(60px,8.5vw,112px) 0;position:relative}
+.shead{text-align:center;max-width:720px;margin:0 auto clamp(38px,5.5vw,58px)}
+.shead h2{font-size:var(--fs-h2);margin:.36em 0 .32em}
+.shead p{color:var(--paper-soft);font-size:1.05rem;line-height:1.55}
+.spectrum{display:flex;height:5px;width:100%;border-radius:99px;overflow:hidden}
+.spectrum span{flex:1}
+.spectrum .s1{background:var(--mint) !important}.spectrum .s2{background:var(--bonus) !important}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-family:'Hanken Grotesk',sans-serif;
+  font-weight:700;font-size:1rem;letter-spacing:.005em;padding:1.05em 2em;border-radius:14px;cursor:pointer;border:none;position:relative;
+  background:var(--mint) !important;color:#fff !important;box-shadow:0 10px 30px -8px rgba(226,63,114,.45);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px rgba(226,63,114,.6)}
+.btn .arr{transition:transform .35s var(--ease)}.btn:hover .arr{transform:translateX(5px)}
+.btn-gold{background:linear-gradient(180deg,#FF8FAE,#E23F72 55%,#A11550) !important;color:#fff !important;font-weight:800;
+  box-shadow:0 14px 34px -10px rgba(226,63,114,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-gold:hover{box-shadow:0 20px 44px -10px rgba(226,63,114,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:transparent !important;color:var(--paper) !important;border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn-ghost:hover{background:rgba(234,243,240,.05) !important;border-color:var(--paper-mute);box-shadow:none}
+.btn-lg{font-size:1.12rem;padding:1.18em 2.3em}
+@media(max-width:520px){.btn-lg{font-size:1rem;padding:1.02em 1.5em;white-space:nowrap}}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+[data-reveal][data-d="1"]{transition-delay:.08s}[data-reveal][data-d="2"]{transition-delay:.16s}
+[data-reveal][data-d="3"]{transition-delay:.24s}[data-reveal][data-d="4"]{transition-delay:.32s}[data-reveal][data-d="5"]{transition-delay:.40s}
+@media(prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* ============================ ANNOUNCE / NAV ============================ */
+.announce{background:var(--ink-3) !important;border-bottom:1px solid var(--line);overflow:hidden;position:relative;z-index:5}
+.marquee{display:flex;white-space:nowrap;animation:slide 30s linear infinite}
+.marquee span{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--paper-soft);padding:.7em 0;display:inline-flex;align-items:center}
+.marquee span b{color:var(--mint);font-weight:400;margin:0 1.6em;opacity:.7}
+@keyframes slide{to{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:40;background:rgba(10,20,20,.78) !important;backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:14px}
+.brand{display:flex;align-items:center;gap:.58em;font-family:'Fraunces',serif;font-size:1.14rem;font-weight:600;letter-spacing:.005em}
+.brand .mark{width:29px;height:29px;color:var(--mint);flex-shrink:0}
+.brand b{font-weight:600}.brand b i{font-style:normal;color:var(--mint)}
+.nav-links{display:flex;gap:1.6em;align-items:center}
+.nav-links a{font-size:.92rem;color:var(--paper-soft);transition:color .25s;font-weight:500}
+.nav-links a:hover{color:var(--paper)}
+.nav .btn{padding:.7em 1.4em;font-size:.88rem;color:#fff;font-weight:800;white-space:nowrap}
+.nav .btn:hover{color:#fff}
+#country-selector{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--paper-soft);cursor:pointer;
+  border:1px solid var(--line);border-radius:100px;padding:.55em .9em;white-space:nowrap;position:relative}
+#country-selector:hover{border-color:var(--mint)}
+#country-dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--ink-2);border:1px solid var(--line);
+  border-radius:12px;padding:6px;min-width:190px;z-index:300;max-height:280px;overflow-y:auto}
+@media(max-width:880px){.nav-links a:not(.btn){display:none}}
+@media(max-width:430px){.nav .btn{padding:.6em 1.05em;font-size:.8rem} #country-name-display{display:none}}
+
+/* ============================ HERO ============================ */
+.hero{position:relative;padding:clamp(36px,5vw,72px) 0 clamp(52px,7vw,92px);overflow:hidden;background:var(--ink) !important}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 68% at 73% 36%,rgba(226,63,114,.14),transparent 60%),
+    radial-gradient(50% 60% at 18% 82%,rgba(212,162,76,.07),transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"top stage" "bottom stage";
+  column-gap:50px;align-items:center}
+.hero-top{grid-area:top}.stage{grid-area:stage}.hero-bottom{grid-area:bottom}
+.hero h1{font-size:var(--fs-display);margin:.3em 0 .42em;font-weight:600}
+.hero p.lead{font-size:clamp(1.04rem,1.55vw,1.22rem);color:var(--paper-soft);max-width:38ch;line-height:1.55}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:2em}
+.hero .incl{display:flex;align-items:center;gap:1.1em;margin-top:1.7em;flex-wrap:wrap;color:var(--paper-mute);font-size:.86rem}
+.hero .incl .sep{width:1px;height:13px;background:var(--line)}
+.hero .incl b{color:var(--paper);font-weight:600}
+.hero .incl .bonus-tag{color:var(--bonus) !important;font-weight:700}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px}
+.stage::after{content:"";position:absolute;width:72%;height:28px;bottom:7%;left:50%;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(7px)}
+.fan{display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 36px 44px rgba(0,0,0,.6))}
+.fan .cv{width:clamp(150px,21vw,224px);aspect-ratio:965/1500;border-radius:9px;margin-inline:-14px;background:#fff;
+  overflow:hidden;transform-origin:bottom center;box-shadow:0 2px 0 rgba(0,0,0,.1),0 18px 30px -14px rgba(0,0,0,.6);
+  transition:transform .5s var(--ease);border:1px solid rgba(0,0,0,.06);position:relative}
+.fan .cv img{width:100%;height:100%;object-fit:cover}
+.fan .cv .fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:16px;background:var(--c);color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:.92rem;
+  text-align:center;line-height:1.2;padding-inline:14px}
+.fan .cv.book{width:clamp(180px,25vw,264px);z-index:5;transform:rotate(-4deg) translateY(0)}
+.fan .cv.bonus{width:clamp(122px,17vw,168px);transform:rotate(4deg) translateY(34px);z-index:2}
+.fan .cv.bonus .fb{font-size:.74rem}
+#hero-fan .cv.bonus{width:clamp(160px,23vw,242px);transform:rotate(4deg) translateY(16px);z-index:4}
+#hero-fan .cv.bonus .fb{font-size:.88rem}
+@media(max-width:520px){#hero-fan .cv.bonus{width:clamp(130px,38vw,175px);transform:rotate(4deg) translateY(10px)}}
+.fan .cv:hover{transform:translateY(-16px) scale(1.03);z-index:9}
+.fan .cv.book:hover{transform:rotate(-4deg) translateY(-16px) scale(1.03)}
+.fan .cv.bonus:hover{transform:rotate(4deg) translateY(18px) scale(1.03)}
+.stage .badge{position:absolute;top:2%;right:0;z-index:12;background:var(--bonus);border:1px solid var(--bonus);
+  border-radius:99px;padding:.55em 1.1em;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;color:#2E2205;font-weight:700}
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"top" "stage" "bottom";column-gap:0}
+  .stage{min-height:auto;margin:10px 0 16px;padding-bottom:54px}
+  .hero p.lead{max-width:48ch}
+  .hero .cta-row{margin-top:0}
+}
+@media(max-width:520px){
+  .fan .cv.book{width:clamp(140px,42vw,180px)}
+  .fan .cv.bonus{width:clamp(96px,29vw,124px);transform:rotate(4deg) translateY(24px)}
+  .stage{padding-bottom:34px}
+}
+
+/* ============================ TRUST BAR ============================ */
+.trustbar{background:var(--ink-3) !important;border-block:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.trust-grid>div{background:var(--ink-3);text-align:center;padding:26px 18px;transition:background .3s}
+.trust-grid>div:hover{background:var(--ink-2)}
+.trust-grid svg{width:25px;height:25px;color:var(--mint);margin:0 auto 11px;stroke-width:1.5}
+.trust-grid .tt{font-family:'Fraunces',serif;font-size:1.16rem;color:var(--paper);font-weight:500}
+.trust-grid .ts{font-size:.78rem;color:var(--paper-mute);margin-top:2px}
+@media(max-width:720px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ============================ O QUE INCLUI ============================ */
+.authors{background:var(--ink) !important}
+.dossie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:980px){.dossie-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.dossie-grid{grid-template-columns:1fr}}
+.dossie{--c:var(--mint);position:relative;background:linear-gradient(180deg,var(--ink-2),rgba(15,29,28,.4));
+  border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;overflow:hidden;
+  transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
+.dossie::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c) !important;opacity:.85}
+.dossie::after{content:"";position:absolute;top:-40%;right:-30%;width:60%;height:80%;
+  background:radial-gradient(circle,var(--c),transparent 70%);opacity:0;transition:opacity .6s;filter:blur(20px)}
+.dossie:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 26px 50px -22px rgba(0,0,0,.7)}
+.dossie:hover::after{opacity:.16}
+.dossie-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dossie .num{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.14em;color:var(--c) !important;
+  border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:99px;padding:.36em .7em;white-space:nowrap}
+.dossie .cover{width:92px;aspect-ratio:965/1500;border-radius:6px;overflow:hidden;flex-shrink:0;background:#fff;
+  box-shadow:0 14px 26px -12px rgba(0,0,0,.7);transform:rotate(2.5deg);transition:transform .5s var(--ease);position:relative}
+.dossie:hover .cover{transform:rotate(0) translateY(-3px) scale(1.03)}
+.dossie .cover img{width:100%;height:100%;object-fit:cover}
+.dossie .cover .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;text-align:center;padding-inline:5px}
+.dossie h3{font-size:1.28rem;font-weight:600;margin-bottom:.1em;line-height:1.14}
+.dossie .role{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--c) !important;margin-bottom:.85em;display:block}
+.dossie p{color:var(--paper-soft);font-size:.92rem;line-height:1.5}
+.dossie .tag{display:inline-block;margin-top:1em;font-size:.76rem;color:var(--paper-mute);border-top:1px solid var(--line);padding-top:.8em;width:100%}
+@media(max-width:520px){
+  .dossie{padding:18px 16px 20px}
+  .dossie .cover{width:64px}
+  .dossie h3{font-size:1.1rem}
+}
+
+/* ============================ BENEFITS ============================ */
+.benefits{background:var(--ink-3) !important;border-block:1px solid var(--line)}
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.ben-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.ben-grid{gap:12px}}
+.ben{background:linear-gradient(180deg,var(--ink-2),rgba(15,29,28,.35));border:1px solid var(--line);
+  border-radius:var(--r);padding:28px 24px;transition:transform .5s var(--ease),border-color .5s}
+.ben:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--mint) 40%,var(--line))}
+.ben .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  background:radial-gradient(circle at 30% 25%,rgba(226,63,114,.22),rgba(226,63,114,.06));
+  border:1px solid color-mix(in srgb,var(--mint) 30%,transparent);color:var(--mint)}
+.ben.is-bonus .ic{background:radial-gradient(circle at 30% 25%,rgba(212,162,76,.26),rgba(212,162,76,.07));
+  border-color:color-mix(in srgb,var(--bonus) 35%,transparent);color:var(--bonus)}
+.ben .ic svg{width:23px;height:23px;stroke-width:1.5}
+.ben h3{font-size:1.18rem;font-weight:600;font-family:'Hanken Grotesk',sans-serif;letter-spacing:-.01em;margin-bottom:.28em}
+.ben p{color:var(--paper-mute);font-size:.92rem;line-height:1.5}
+@media(max-width:520px){.ben{padding:18px 15px}.ben .ic{width:40px;height:40px;margin-bottom:12px}.ben h3{font-size:1.02rem}.ben p{font-size:.84rem}}
+
+/* ============================ STATUS BAND ============================ */
+.band{padding:clamp(58px,8vw,98px) 0;text-align:center;background:var(--ink) !important}
+.band .wrap{max-width:860px}
+.band .spectrum{max-width:100px;margin:0 auto 26px}
+.band h2{font-size:clamp(1.9rem,4.6vw,3.3rem);font-weight:500}
+.band h2 .a{color:var(--paper-mute);text-decoration:line-through;text-decoration-color:var(--mint-deep);text-decoration-thickness:2px}
+.band h2 .b{color:var(--mint);font-style:italic}
+.band p{margin-top:1.05em;color:var(--paper-soft);font-size:1.06rem;max-width:54ch;margin-inline:auto;line-height:1.55}
+
+/* ============================ DETAIL / SPECS ============================ */
+.detail{background:var(--ink-2) !important}
+.detail-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+@media(max-width:880px){.detail-grid{grid-template-columns:1fr;gap:30px}}
+.detail-visual{border-radius:18px;overflow:hidden;background:var(--card);padding:22px;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.85),inset 0 0 0 1px rgba(226,63,114,.15);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.detail-visual .dv-item{aspect-ratio:965/1500;border-radius:6px;overflow:hidden;background:var(--ink-2);position:relative}
+.detail-visual .dv-item img{width:100%;height:100%;object-fit:cover}
+.detail-visual .dv-item .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:var(--c);color:#fff;font-family:'Fraunces',serif;font-size:.72rem;text-align:center;padding-inline:6px;line-height:1.2}
+.detail h2{font-size:clamp(1.85rem,3.6vw,2.7rem);margin:.4em 0 .5em}
+.detail .desc{color:var(--paper-soft);font-size:1.01rem;margin-bottom:1.5em;max-width:46ch;line-height:1.55}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.spec-grid .row{padding:1em 0;border-bottom:1px solid var(--line)}
+.spec-grid .k{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mint);margin-bottom:.32em}
+.spec-grid .v{color:var(--paper);font-weight:600;font-size:.97rem}
+.spec-grid .row.full{grid-column:1/-1}
+@media(max-width:520px){.spec-grid{grid-template-columns:1fr}.detail-visual{padding:14px;gap:8px;grid-template-columns:repeat(3,1fr)}}
+
+/* ============================ COUNTRY PICKER ============================ */
+.country-picker{max-width:540px;margin:0 auto 26px;background:var(--ink-2) !important;border:1px solid var(--line);
+  border-radius:20px;padding:22px 24px;box-shadow:0 20px 50px -30px rgba(0,0,0,.7)}
+.cp-label{text-align:center;font-size:.86rem;color:var(--paper-soft);margin-bottom:16px;font-weight:600}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:480px){.cp-grid{grid-template-columns:repeat(2,1fr)}}
+.cp-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:.75em .5em;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--ink-3) !important;color:var(--paper-soft) !important;font-family:'Hanken Grotesk',sans-serif;
+  font-size:.82rem;font-weight:600;cursor:pointer;text-align:center;transition:all .2s var(--ease)}
+.cp-btn:hover{border-color:var(--mint);background:var(--ink) !important;color:var(--paper) !important}
+.cp-btn.active{border-color:var(--mint);background:rgba(226,63,114,.14) !important;color:var(--mint) !important}
+.cp-flag{font-size:1.05rem}
+
+/* ============================ OFFER ============================ */
+.offer{background:linear-gradient(180deg,var(--ink-3),var(--ink)) !important;border-top:1px solid var(--line)}
+.offer-card{max-width:540px;margin:0 auto;background:
+  radial-gradient(130% 80% at 50% 0,rgba(226,63,114,.12),transparent 58%),var(--ink-2);
+  border:1px solid color-mix(in srgb,var(--mint) 32%,var(--line));border-radius:24px;padding:clamp(24px,4vw,38px);
+  position:relative;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.85)}
+.offer-card .spectrum{position:absolute;top:0;left:0;border-radius:0}
+.offer-badge{display:block;text-align:center;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--bonus);margin-bottom:18px}
+.offer-img{border-radius:14px;overflow:hidden;background:var(--card);padding:14px;margin-bottom:22px;box-shadow:inset 0 0 0 1px rgba(226,63,114,.15);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}
+.offer-img .oi-item{aspect-ratio:965/1500;border-radius:5px;overflow:hidden;background:var(--ink-2);position:relative}
+.offer-img .oi-item img{width:100%;height:100%;object-fit:cover}
+.offer-img .oi-item .fb{position:absolute;inset:0;display:none;background:var(--c)}
+.offer-card h3{text-align:center;font-size:1.5rem;font-weight:600;margin-bottom:.12em}
+.offer-card .sub{text-align:center;color:var(--paper-mute);font-size:.88rem;margin-bottom:20px}
+.offer-card .sub b{color:var(--bonus)}
+.price{display:flex;align-items:center;gap:11px;justify-content:center;margin-bottom:2px}
+.price .old{color:var(--paper-mute);text-decoration:line-through;font-size:1.1rem}
+.price .off{background:var(--bonus-deep);color:#fff;font-size:.7rem;font-weight:800;padding:.26em .6em;border-radius:6px;font-family:'Space Mono',monospace;letter-spacing:.02em}
+.price-now{text-align:center;font-family:'Fraunces',serif;font-weight:600;color:var(--paper);line-height:.92;margin-bottom:6px}
+.price-now .cur{font-size:1.3rem;vertical-align:.9em;margin-right:3px;color:var(--paper-soft)}
+.price-now .val{font-size:clamp(2.6rem,8vw,3.7rem)}
+.price-sub{text-align:center;color:var(--paper-soft);font-size:.94rem;margin-bottom:22px}
+.price-sub b{color:var(--mint);font-weight:700}
+.incl-list{list-style:none;margin:0 auto 10px;max-width:420px;display:grid;gap:10px}
+.incl-list li{display:flex;align-items:flex-start;gap:11px;font-size:.92rem;color:var(--paper-soft);line-height:1.4}
+.incl-list li svg{width:19px;height:19px;flex-shrink:0;color:var(--mint);margin-top:1px;stroke-width:2.2}
+.incl-list li.bonus-line svg{color:var(--bonus)}
+.incl-list li.bonus-line b{color:var(--bonus)}
+.offer-card .btn{width:100%;margin-top:14px}
+.bump-note{text-align:center;font-size:.82rem;color:var(--paper-mute);margin-top:16px;line-height:1.5;max-width:420px;margin-inline:auto}
+.bump-note b{color:var(--mint)}
+.pay-row{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:18px;color:var(--paper-mute);font-size:.79rem}
+.pay-row span{display:inline-flex;align-items:center;gap:.45em}.pay-row svg{width:15px;height:15px;color:var(--mint);stroke-width:1.6}
+
+/* ============================ REVIEWS ============================ */
+.reviews{background:var(--ink) !important}
+.rev-layout{display:grid;grid-template-columns:290px 1fr;gap:26px;align-items:start}
+@media(max-width:920px){.rev-layout{grid-template-columns:1fr;gap:20px}}
+.rating-box{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;position:sticky;top:88px}
+@media(max-width:920px){.rating-box{position:static}}
+.rating-box .big{font-family:'Fraunces',serif;font-size:3.3rem;line-height:1;color:var(--paper);text-align:center;font-weight:600}
+.rating-box .rstars{color:var(--mint);text-align:center;font-size:1.05rem;letter-spacing:.1em;margin:6px 0 4px}
+.rating-box .rcount{text-align:center;color:var(--paper-mute);font-size:.78rem;margin-bottom:18px}
+.rbar{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:.72rem;color:var(--paper-mute)}
+.rbar .lbl{width:12px;text-align:right;color:var(--paper-soft)}
+.rbar .track{flex:1;height:8px;background:rgba(234,243,240,.13);border-radius:99px;overflow:hidden}
+.rbar .fill{display:block;height:100%;background:linear-gradient(90deg,#FF8FAE,#FFD3E0);border-radius:99px;box-shadow:0 0 10px rgba(255,143,174,.5)}
+.rbar .pct{width:28px;text-align:right}
+.rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+@media(max-width:640px){.rev-grid{grid-template-columns:1fr}}
+.rcard{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:transform .5s var(--ease),border-color .5s}
+.rcard:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--mint) 38%,var(--line))}
+.rcard .body{padding:22px 20px 20px}
+.rcard .rstars{color:var(--mint);font-size:.85rem;letter-spacing:.1em;margin-bottom:9px}
+.rcard p{color:var(--paper-soft);font-size:.93rem;font-style:italic;font-family:'Fraunces',serif;line-height:1.5;margin-bottom:14px}
+.rcard .who{display:flex;align-items:center;gap:10px}
+.rcard .av{width:36px;height:36px;border-radius:99px;background:linear-gradient(135deg,var(--mint-2),var(--mint-deep));
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.92rem;flex-shrink:0}
+.rcard .who b{display:block;font-size:.88rem;color:var(--paper);font-weight:600}
+.rcard .who .vf{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);display:inline-flex;align-items:center;gap:4px}
+
+/* ============================ FAQ ============================ */
+.faq{background:var(--ink-3) !important;border-top:1px solid var(--line)}
+.faq-wrap{max-width:760px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;background:none;border:none;color:var(--paper);cursor:pointer;text-align:left;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;padding:1.45em 0;font-family:'Fraunces',serif;font-size:1.16rem;font-weight:500}
+.q .ico{flex-shrink:0;width:22px;height:22px;position:relative;transition:transform .4s var(--ease)}
+.q .ico::before,.q .ico::after{content:"";position:absolute;background:var(--mint);transition:opacity .3s}
+.q .ico::before{top:10px;left:2px;width:18px;height:2px}.q .ico::after{top:2px;left:10px;width:2px;height:18px}
+.q[aria-expanded="true"] .ico::after{opacity:0}.q[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.q .ans{overflow:hidden;max-height:0;transition:max-height .45s var(--ease)}
+.q .ans p{color:var(--paper-soft);padding-bottom:1.45em;font-size:1rem;max-width:64ch;line-height:1.55}
+
+/* ============================ FINAL CTA · MARBLE ============================ */
+.marble{position:relative;padding:clamp(78px,11vw,144px) 0;text-align:center;overflow:hidden;
+  background:radial-gradient(60% 80% at 50% 45%,rgba(226,63,114,.14),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'%3E%3Cg fill='none' stroke='%23E23F72' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M0 300 Q300 250 520 330 T900 285 T1200 350'/%3E%3Cpath d='M210 0 Q270 200 210 350 T270 600'/%3E%3Cpath d='M960 0 Q905 250 1010 380 T965 600'/%3E%3Cpath d='M520 330 L575 200 L535 80'/%3E%3Cpath d='M900 285 L985 180'/%3E%3Cpath d='M520 330 L470 470 L520 600'/%3E%3C/g%3E%3C/svg%3E") center/cover,
+  linear-gradient(160deg,#0c0507,#160a10 50%,#0a0506)}
+.marble::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(226,63,114,.14),transparent 55%)}
+.marble .wrap{max-width:840px}
+.marble h2{font-size:clamp(2.1rem,5.4vw,3.8rem);font-weight:500;margin:.5em 0 .4em}
+.marble h2 em{font-style:italic;color:var(--mint)}
+.marble p{color:var(--paper-soft);font-size:1.08rem;margin:0 auto 1.9em;max-width:52ch;line-height:1.55}
+
+/* ============================ FOOTER / STICKY ============================ */
+footer{background:var(--ink-3) !important;border-top:1px solid var(--line);padding:46px 0 38px;position:relative;z-index:2}
+footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+footer .spectrum{max-width:80px}
+footer .brand{font-size:1.28rem}
+footer .fnav{display:flex;gap:1.6em;flex-wrap:wrap;justify-content:center;color:var(--paper-mute);font-size:.88rem}
+footer .fnav a:hover{color:var(--paper)}
+footer .fine{color:var(--paper-mute);font-size:.75rem;max-width:62ch;line-height:1.6;opacity:.8}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(5,9,8,.92);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:18px;
+  transform:translateY(120%);transition:transform .5s var(--ease)}
+.sticky-cta.show{transform:none}
+.sticky-cta .info{display:flex;flex-direction:column;line-height:1.2}
+.sticky-cta .info b{font-family:'Fraunces',serif;font-size:1.04rem;font-weight:600}
+.sticky-cta .info span{font-size:.74rem;color:var(--paper-mute)}
+.sticky-cta .info s{opacity:.7}
+.sticky-cta .info strong{color:var(--paper);font-weight:800}
+.sticky-cta .info em{color:var(--mint);font-style:normal;font-weight:700}
+.sticky-cta .info em::before{content:" · ";color:var(--paper-mute);font-weight:400}
+@media(max-width:520px){.sticky-cta .info em{display:block}.sticky-cta .info em::before{content:none}}
+.sticky-cta .btn{padding:.85em 1.6em;font-size:.92rem;white-space:nowrap}
+@media(max-width:520px){.sticky-cta .info b{font-size:.92rem}.sticky-cta .btn{padding:.8em 1.2em;font-size:.84rem}}
+
+.dossie .num{min-width:0;white-space:normal!important;line-height:1.35}.dossie .cover{aspect-ratio:auto!important;width:92px!important;height:auto!important;background:transparent!important}.dossie .cover img{height:auto!important;object-fit:contain!important;display:block}@media(max-width:640px){.dossie .cover{width:76px!important}}
+.nav .wrap{justify-content:flex-end!important}
+</style>
+
+
+
+<div class="announce"><div class="marquee">
+  <span>2 livros + 4 presentes incluídos<b>✦</b>Download imediato<b>✦</b>Pagamento 100% seguro<b>✦</b>Coleção Autoestima Real<b>✦</b>2 livros + 4 presentes incluídos<b>✦</b>Download imediato<b>✦</b>Pagamento 100% seguro<b>✦</b>Coleção Autoestima Real<b>✦</b></span>
+</div></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <nav class="nav-links">
+      <a href="#libros">Os livros</a>
+      <a href="#bonus">Os bônus</a>
+      <a href="#opiniones">Avaliações</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="https://appdigitalhub.com.br/c/9687AB58" class="btn btn-gold buy-link">Quero a dupla</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-top">
+      <div class="spectrum in" style="max-width:110px;margin-bottom:18px" data-reveal=""><span class="s1"></span><span class="s2"></span></div>
+      <span class="kicker in" id="hero-kicker" data-reveal="" data-d="1">A dupla principal + 4 presentes incluídos</span>
+      <h1 id="hero-h1" data-reveal="" data-d="2" class="in">Você se esqueceu de você para cuidar de outra pessoa. Está na hora de <em class="hl">lembrar de você</em> outra vez.</h1>
+      <p class="lead in" id="hero-lead" data-reveal="" data-d="3">Lembrei de mim… e esqueci de você e Torne-se um Luxo (Não uma Opção) são a dupla que acompanha aquele momento em que perder alguém se torna o começo da volta para si mesma. Com esta compra você leva ainda 4 presentes, sem custo extra.</p>
+    </div>
+    <div class="stage in" data-reveal="" data-d="2">
+      <img src="hero.webp" alt="Capas dos livros Lembrei de mim… e esqueci de você e Torne-se um Luxo (Não uma Opção), com 4 presentes incluídos" style="width:100%;max-width:620px;height:auto;position:relative;z-index:2">
+    </div>
+    <div class="hero-bottom">
+      <div class="cta-row" data-reveal="" data-d="4">
+        <a href="https://appdigitalhub.com.br/c/9687AB58" class="btn btn-gold btn-lg buy-link">Quero a dupla completa — <span id="hero-price">R$ 29,90</span> <span class="arr">→</span></a>
+        <a href="#libros" class="btn btn-ghost">Ver o que inclui</a>
+      </div>
+      <div class="incl" data-reveal="" data-d="5">
+        <span>📖 2 livros completos</span><span class="sep"></span>
+        <span class="bonus-tag">🎁 4 presentes incluídos GRÁTIS</span><span class="sep"></span>
+        <span>⚡ Download imediato</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trustbar">
+  <div class="wrap" style="padding-inline:0">
+    <div class="trust-grid" data-reveal="">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2h9l5 5v13a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z"></path><path d="M14 2v5h5"></path></svg><div class="tt">2 livros + 4 presentes</div><div class="ts">Tudo em um único pagamento</div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V6z"></path><path d="M9 12l2 2 4-4"></path></svg><div class="tt">Garantia de 7 dias</div><div class="ts">Satisfação ou reembolso</div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 19h16"></path></svg><div class="tt">Download imediato</div><div class="ts">Acesso na hora</div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg><div class="tt">4 presentes incluídos</div><div class="ts">Sem custo adicional</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE INCLUI -->
+<section class="section authors" id="libros">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker center" data-reveal="">O que você vai receber</span>
+      <h2 data-reveal="" data-d="1">A dupla que faz você se escolher, + 4 presentes</h2>
+      <p data-reveal="" data-d="2">Dois livros principais para voltar ao seu padrão e se reencontrar, e 4 leituras de presente que abraçam a sua autoestima.</p>
+    </div>
+    <div class="dossie-grid">
+      <article class="dossie" style="--c:var(--mint)" data-reveal="">
+        <div class="dossie-top"><span class="num">Livro principal · Best-seller</span><div class="cover"><img src="cover4.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Torne-se um Luxo (Não uma Opção)</h3><span class="role">Mulher Alfa · Autoestima e limites</span>
+        <p>Como se libertar da dependência emocional, recuperar sua identidade e se tornar uma mulher de alto valor. Inclui +25 lições bônus dentro do próprio livro.</p>
+        <span class="tag">→ Um dos dois livros principais desta oferta</span>
+      </article>
+      <article class="dossie" style="--c:var(--mint)" data-reveal="" data-d="1">
+        <div class="dossie-top"><span class="num">Livro principal · Best-seller</span><div class="cover"><img src="cover5.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Lembrei de mim… e esqueci de você</h3><span class="role">Julia Arenas · Luto e reencontro</span>
+        <p>Uma jornada rumo ao amor-próprio, à autoestima e à cura emocional, para parar de colocar os outros na frente de você mesma.</p>
+        <span class="tag">→ Um dos dois livros principais desta oferta</span>
+      </article>
+      <article class="dossie" style="--c:var(--bonus)" data-reveal="" data-d="2">
+        <div class="dossie-top"><span class="num">Presente 1</span><div class="cover"><img src="cover6.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Precisei te Perder para me Encontrar</h3><span class="role">Fabián García</span>
+        <p>Para aqueles momentos em que perder alguém acaba se tornando o começo do reencontro com você mesma. Não terminou uma história, começou a sua.</p>
+        <span class="tag">→ Incluído grátis na compra</span>
+      </article>
+      <article class="dossie" style="--c:var(--bonus)" data-reveal="">
+        <div class="dossie-top"><span class="num">Presente 2</span><div class="cover"><img src="cover9.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Se você não se ama, ninguém vai te amar</h3><span class="role">Jazmín Duarte</span>
+        <p>100 reflexões curtas para desenvolver amor-próprio e autoestima, pensadas para ler aos poucos e voltar sempre que precisar.</p>
+        <span class="tag">→ Incluído grátis na compra</span>
+      </article>
+      <article class="dossie" id="bonus" style="--c:var(--bonus)" data-reveal="" data-d="1">
+        <div class="dossie-top"><span class="num">Presente 3</span><div class="cover"><img src="cover7.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Minha Psicóloga Me Disse</h3><span class="role">Yolieth R-G &amp; Katherine Noyer</span>
+        <p>110 lições para parar de se culpar e de aguentar tanta coisa — pensado para acompanhar você junto com os 2 livros principais.</p>
+        <span class="tag">→ Incluído grátis na compra</span>
+      </article>
+      <article class="dossie" style="--c:var(--bonus)" data-reveal="" data-d="2">
+        <div class="dossie-top"><span class="num">Presente 4</span><div class="cover"><img src="cover8.webp" alt="Capa do livro" loading="lazy"></div></div>
+        <h3>Método Amor-Próprio (Guia Rápido)</h3><span class="role">EduDigital</span>
+        <p>Um breve trecho do Método Amor-Próprio, com exercícios simples para começar a aplicar hoje mesmo o que você trabalha com os 2 livros principais.</p>
+        <span class="tag">→ Incluído grátis, sem custo adicional</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits" id="beneficios">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker center" data-reveal="">O formato</span>
+      <h2 data-reveal="" data-d="1">Dois livros principais,<br>4 presentes de acompanhamento</h2>
+      <p data-reveal="" data-d="2">Histórias e ferramentas diferentes que chegam ao mesmo lugar: parar de se contentar com pouco e voltar a se escolher primeiro.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben" data-reveal=""><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2h9l5 5v13a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z"></path><path d="M14 2v5h5"></path></svg></div><h3>2 livros + 4 presentes em um pagamento</h3><p>Você compra a dupla principal e leva todo o resto incluído, sem custos extras.</p></div>
+      <div class="ben" data-reveal="" data-d="1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h10M4 18h13"></path></svg></div><h3>Linguagem simples</h3><p>Histórias e reflexões diretas, sem enrolação nem jargão vazio de autoajuda.</p></div>
+      <div class="ben" data-reveal="" data-d="2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5V6a2 2 0 012-2h13v15"></path><path d="M6 22a2 2 0 01-2-2.5"></path><path d="M19 22H6"></path></svg></div><h3>PDF para download</h3><p>Abre no celular, no tablet ou no computador, sem apps nem assinaturas extras.</p></div>
+      <div class="ben is-bonus" data-reveal=""><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg></div><h3>4 presentes sem custo extra</h3><p>Precisei te Perder, Se você não se ama, Minha Psicóloga Me Disse e o Guia Rápido do Método Amor-Próprio vêm incluídos no mesmo pagamento.</p></div>
+      <div class="ben" data-reveal="" data-d="1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg></div><h3>+25 lições extras</h3><p>Torne-se um Luxo já traz 25 lições bônus incorporadas.</p></div>
+      <div class="ben is-bonus" data-reveal="" data-d="2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4l2.2 4.6 5 .6-3.6 3.5.9 5L12 15.8 7.5 17.7l.9-5L4.8 9.2l5-.6z"></path></svg></div><h3>Complete a sua coleção</h3><p>No checkout você poderá adicionar outras leituras de autoestima e hábitos com desconto especial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS BAND -->
+<section class="band">
+  <div class="wrap">
+    <div class="spectrum" data-reveal=""><span class="s1"></span><span class="s2"></span></div>
+    <h2 data-reveal="" data-d="1"><span class="a">Antes você esperava que valorizassem o que você dava.</span><br>Agora você <span class="b">se escolhe primeiro</span>.</h2>
+    <p data-reveal="" data-d="2">Porque quando você se escolhe, tudo muda. Não se trata de exigir perfeição de ninguém — trata-se de parar de aceitar menos do que você sabe que merece.</p>
+  </div>
+</section>
+
+<!-- DETAIL / SPECS -->
+<section class="section detail">
+  <div class="wrap detail-grid">
+    <div class="detail-visual" data-reveal="" style="padding:0;background:transparent;display:block"><img src="detail.webp" alt="As 6 capas: Torne-se um Luxo, Lembrei de mim, Eu precisava perder você para me encontrar, Se você não se ama, Minha psicóloga me disse e Diário de amor-próprio" style="width:100%;height:auto;display:block;border-radius:18px"></div>
+    <div class="detail-info" data-reveal="" data-d="1">
+      <span class="kicker">Detalhes da compra</span>
+      <h2>2 livros e 4 presentes, para <span class="gold">ler e aplicar</span> — não para juntar pó.</h2>
+      <p class="desc">A dupla principal e os 4 presentes seguem o mesmo padrão desta coleção: histórias e ferramentas curtas, diretas, feitas para serem usadas de verdade.</p>
+      <div class="spec-grid">
+        <div class="row"><div class="k">Volumes</div><div class="v">2 livros principais + 4 presentes incluídos</div></div>
+        <div class="row"><div class="k">Formato</div><div class="v">PDF para download</div></div>
+        <div class="row full"><div class="k">Inclui</div><div class="v">Torne-se um Luxo (livro principal) · Lembrei de mim… e esqueci de você (livro principal) · Precisei te Perder para me Encontrar (presente) · Se você não se ama, ninguém vai te amar (presente) · Minha Psicóloga Me Disse (presente) · Método Amor-Próprio, Guia Rápido (presente)</div></div>
+        <div class="row"><div class="k">Idioma</div><div class="v">Português</div></div>
+        <div class="row full"><div class="k">Acesso</div><div class="v">Imediato após a compra</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="section offer" id="oferta">
+  <div class="wrap">
+    <div class="offer-card" data-reveal="">
+      <div class="spectrum"><span class="s1"></span><span class="s2"></span></div>
+      <span class="offer-badge">★ 4 presentes incluídos grátis</span>
+      <div class="offer-img" style="display:block;padding:10px">
+        <img src="offer.webp" alt="As 6 capas: 2 livros principais e 4 presentes" style="width:100%;height:auto;display:block">
+      </div>
+      <h3>Torne-se um Luxo + Lembrei de mim</h3>
+      <p class="sub">A dupla principal + <b>4 presentes GRÁTIS</b></p>
+      <div class="price"><span class="old" id="offer-old">R$ 63,90</span><span class="off">−53%</span></div>
+      <div class="price-now"><span class="val" id="offer-price">R$ 29,90</span></div>
+      <p class="price-sub">Pagamento único · <span id="offer-currency-note">BRL</span></p>
+      <ul class="incl-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> Torne-se um Luxo (Não uma Opção) — livro completo + 25 lições bônus</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> Lembrei de mim… e esqueci de você — livro completo</li>
+        <li class="bonus-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> <b>GRÁTIS:</b> Precisei te Perder para me Encontrar</li>
+        <li class="bonus-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> <b>GRÁTIS:</b> Se você não se ama, ninguém vai te amar</li>
+        <li class="bonus-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> <b>GRÁTIS:</b> Minha Psicóloga Me Disse</li>
+        <li class="bonus-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> <b>GRÁTIS:</b> Método Amor-Próprio (Guia Rápido)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5L20 6"></path></svg> Garantia de satisfação de 7 dias</li>
+      </ul>
+      <a href="https://appdigitalhub.com.br/c/9687AB58" class="btn btn-gold btn-lg buy-link">Quero a dupla completa <span class="arr">→</span></a>
+      <p class="bump-note">Na próxima etapa você poderá adicionar mais leituras de autoestima e hábitos à compra, com desconto especial.</p>
+      <div class="pay-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 018 0v3"></path></svg> Compra 100% segura</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 19h16"></path></svg> Acesso imediato</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES · EDITAR-AVALIAÇÕES: substituir por avaliações e nota reais antes de publicar -->
+<section class="section reviews" id="opiniones">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kicker center" data-reveal="">Avaliações verificadas</span>
+      <h2 data-reveal="" data-d="1">O que dizem as <span class="gold">leitoras</span></h2>
+    </div>
+    <div class="rev-layout">
+      <aside class="rating-box" data-reveal="">
+        <div class="big">4,9</div>
+        <div class="rstars">★★★★★</div>
+        <div class="rcount">de +2.800 avaliações</div>
+        <div class="rbar"><span class="lbl">5</span><span class="track"><span class="fill" style="width:87%"></span></span><span class="pct">87%</span></div>
+        <div class="rbar"><span class="lbl">4</span><span class="track"><span class="fill" style="width:10%"></span></span><span class="pct">10%</span></div>
+        <div class="rbar"><span class="lbl">3</span><span class="track"><span class="fill" style="width:3%"></span></span><span class="pct">3%</span></div>
+        <div class="rbar"><span class="lbl">2</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="pct">—</span></div>
+        <div class="rbar"><span class="lbl">1</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="pct">—</span></div>
+      </aside>
+      <div class="rev-grid">
+        <article class="rcard" data-reveal=""><div class="body"><div class="rstars">★★★★★</div><p>"Torne-se um Luxo me fez perceber tudo o que eu estava deixando passar, e Lembrei de mim chegou na hora em que eu mais precisava."</p><div class="who"><span class="av">C</span><div><b>Camila Sosa</b><span class="vf">Argentina · Compra verificada</span></div></div></div></article>
+        <article class="rcard" data-reveal="" data-d="1"><div class="body"><div class="rstars">★★★★★</div><p>"Com os 2 livros e os 4 presentes, parece que paguei muito pouco por tudo o que veio."</p><div class="who"><span class="av">V</span><div><b>Valentina Rojas</b><span class="vf">México · Compra verificada</span></div></div></div></article>
+        <article class="rcard" data-reveal=""><div class="body"><div class="rstars">★★★★★</div><p>"Download imediato, sem complicação. Comecei a ler minutos depois de pagar."</p><div class="who"><span class="av">A</span><div><b>Antonella Vega</b><span class="vf">Argentina · Compra verificada</span></div></div></div></article>
+        <article class="rcard" data-reveal="" data-d="1"><div class="body"><div class="rstars">★★★★★</div><p>"Me ajudou principalmente a colocar limites numa relação em que eu estava me contentando com menos."</p><div class="who"><span class="av">M</span><div><b>Michelle Torres</b><span class="vf">México · Compra verificada</span></div></div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="shead">
+      <span class="kicker center" data-reveal="">Perguntas frequentes</span>
+      <h2 data-reveal="" data-d="1">Antes de <span class="gold">decidir</span></h2>
+    </div>
+    <div data-reveal="" data-d="2">
+      <div class="q"><button aria-expanded="false"><span>O que exatamente a compra inclui?</span><span class="ico"></span></button><div class="ans"><p>Os 2 livros principais — <strong>Torne-se um Luxo (Não uma Opção)</strong> e <strong>Lembrei de mim… e esqueci de você</strong> — mais 4 presentes sem custo adicional: <strong>Precisei te Perder para me Encontrar</strong>, <strong>Se você não se ama, ninguém vai te amar</strong>, o bônus <strong>Minha Psicóloga Me Disse</strong> e o <strong>Guia Rápido do Método Amor-Próprio</strong>.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Em que formato eu recebo tudo?</span><span class="ico"></span></button><div class="ans"><p>Você recebe os 6 arquivos em <strong>PDF</strong>, com acesso imediato no seu e-mail assim que o pagamento é confirmado. Eles abrem no celular, no tablet ou no computador, sem instalar nenhum app.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Isto substitui a terapia ou um profissional?</span><span class="ico"></span></button><div class="ans"><p>Não. São livros educativos e de autoajuda, pensados para acompanhar você a reconhecer o seu próprio valor e colocar limites. Não substituem uma consulta com psicólogo ou psiquiatra, se você precisar.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Posso adicionar mais leituras à compra?</span><span class="ico"></span></button><div class="ans"><p>Sim. No checkout você poderá adicionar outras leituras da coleção (como Diário de Prioridade™ e Diário de Amor-Próprio) com desconto especial.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Posso pedir reembolso?</span><span class="ico"></span></button><div class="ans"><p>Sim, você tem <strong>7 dias de garantia</strong> a partir da compra. Se não funcionou para você, devolvemos o seu dinheiro — sem burocracia e sem perguntas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA · MARBLE -->
+<section class="marble">
+  <div class="wrap">
+    <span class="kicker center" data-reveal="">Menos se contentar · Mais se escolher</span>
+    <h2 data-reveal="" data-d="1">Às vezes você não precisa mudar <em>tudo</em>…<br>só voltar a se escolher.</h2>
+    <p data-reveal="" data-d="2">A dupla principal e 4 presentes para lembrar você do seu próprio valor, colocar limites onde for preciso e parar de se contentar com menos do que merece.</p>
+    <a href="https://appdigitalhub.com.br/c/9687AB58" class="btn btn-gold btn-lg buy-link" data-reveal="" data-d="3">Quero a dupla completa — <span id="final-price">R$ 29,90</span> <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="spectrum"><span class="s1"></span><span class="s2"></span></div>
+    <nav class="fnav"><a href="#libros">Os livros</a><a href="#bonus">Os bônus</a><a href="#opiniones">Avaliações</a><a href="#faq">Dúvidas</a></nav>
+    <p class="fine">Coleção de livros digitais de autoestima e desenvolvimento pessoal, em português, da EduDigital. Conteúdo original de cada autora e autor. Este material é educativo e não substitui o diagnóstico nem o tratamento de um profissional de saúde mental. Imagens de capa meramente ilustrativas.</p>
+    <p class="fine">© 2026 EduDigital · Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <div class="info"><b>2 livros + 4 presentes</b><span>De <s id="sticky-old">R$ 63,90</s> por <strong id="sticky-price">R$ 29,90</strong><em>download imediato</em></span></div>
+  <a href="https://appdigitalhub.com.br/c/9687AB58" class="btn btn-gold buy-link">Quero a dupla →</a>
+</div>
+<script>
+(function(){var els=document.querySelectorAll('[data-reveal]');
+ if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return;}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e);});})();
+document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){
+ var open=b.getAttribute('aria-expanded')==='true';var a=b.nextElementSibling;
+ b.setAttribute('aria-expanded',String(!open));a.style.maxHeight=open?null:a.scrollHeight+'px';});});
+var nav=document.getElementById('nav'),sticky=document.getElementById('stickyCta'),offer=document.getElementById('oferta');
+function onScroll(){var y=window.scrollY;nav.classList.toggle('stuck',y>20);
+ var ot=offer.getBoundingClientRect().top;sticky.classList.toggle('show',y>560&&ot>260);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* 👉 EDITAR-LINK-DE-PAGAMENTO: cole aqui a URL real do checkout. */
+var CHECKOUT_URL = "https://appdigitalhub.com.br/c/9687AB58";
+var QS = window.location.search.replace(/^\?/, '');
+document.querySelectorAll('.buy-link').forEach(function(el){ el.href = CHECKOUT_URL + (QS ? '&' + QS : ''); });
+
+/* ─── PREÇOS POR PAÍS ───
+   Base: USD 7,90. Âncora de comparação: USD 16,90.
+   ⚠️ Conversões aproximadas — atualize conforme o câmbio real. */
+var COUNTRIES = [
+  {code:'BR',  name:'Brasil',        flag:'🇧🇷', price:'R$ 29,90',  old:'R$ 63,90',  note:'BRL'},
+  {code:'PT',  name:'Portugal',      flag:'🇵🇹', price:'7,90 €',    old:'16,90 €',   note:'EUR'},
+  {code:'INT', name:'Internacional', flag:'🌎', price:'US$ 7,90',  old:'US$ 16,90', note:'USD'}
+];
+function getCountry(code){return COUNTRIES.find(function(c){return c.code===code;})||COUNTRIES[0];}
+var currentCode='BR';
+function setCountry(c){
+  var f=document.getElementById('country-flag');if(f)f.textContent=c.flag;
+  var nm=document.getElementById('country-name-display');if(nm)nm.textContent=c.name;
+  ['hero-price','offer-price','final-price','sticky-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=c.price;});
+  ['offer-old','sticky-old'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=c.old;});
+  var note=document.getElementById('offer-currency-note');if(note)note.textContent=c.note;
+  document.querySelectorAll('.country-opt').forEach(function(el){el.style.background=el.dataset.code===c.code?'rgba(226,63,114,.14)':'transparent';});
+  document.querySelectorAll('.cp-btn').forEach(function(el){el.classList.toggle('active',el.dataset.code===c.code);});
+}
+function buildPricingGrid(){
+  var grid=document.getElementById('pricing-country-grid');if(!grid)return;grid.innerHTML='';
+  COUNTRIES.forEach(function(c){
+    var btn=document.createElement('button');btn.type='button';btn.className='cp-btn'+(c.code===currentCode?' active':'');btn.dataset.code=c.code;
+    btn.innerHTML='<span class="cp-flag">'+c.flag+'</span><span>'+c.name+'</span>';
+    btn.onclick=function(){currentCode=c.code;setCountry(c);};
+    grid.appendChild(btn);
+  });
+}
+function buildDropdown(){
+  var dd=document.getElementById('country-dropdown');if(!dd)return;dd.innerHTML='';
+  COUNTRIES.forEach(function(c){
+    var div=document.createElement('div');div.className='country-opt';div.dataset.code=c.code;
+    div.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--paper);';
+    div.innerHTML='<span>'+c.flag+'</span><span>'+c.name+'</span>';
+    div.onmouseenter=function(){div.style.background='rgba(234,243,240,.06)';};
+    div.onmouseleave=function(){div.style.background=div.dataset.code===currentCode?'rgba(226,63,114,.14)':'transparent';};
+    div.onclick=function(e){e.stopPropagation();currentCode=c.code;setCountry(c);document.getElementById('country-dropdown').style.display='none';};
+    dd.appendChild(div);
+  });
+}
+function toggleDropdown(){var dd=document.getElementById('country-dropdown');if(!dd)return;dd.style.display=dd.style.display==='block'?'none':'block';}
+
+buildDropdown();buildPricingGrid();setCountry(getCountry(currentCode));
+</script>
+</body>
+</html>
